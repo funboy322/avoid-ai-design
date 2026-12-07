@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works in any agent that reads agentskills.io SKILL.md files (Claude Code, Cursor, Codex CLI, VS Code Copilot and others). Optional, Node 18+ to run scripts/detect.mjs, and a screenshot tool to judge the visual tells.
 metadata:
   author: ungspirit
-  version: "0.5.0"
+  version: "0.6.0"
   tags: design ui frontend ai-slop tailwind shadcn react
   agentskills_spec: "1.0"
 ---
@@ -87,7 +87,7 @@ Adjust strictness to where the UI lives. Auto-detect from the stack and structur
 | `marketing-page` | Full strength on type, color, layout, and copy. |
 | `app-component` | Surgical. Fix the tells, keep the component's contract and structure. |
 | `inside-design-system` | Surgical only. Respect existing tokens and primitives. Do not fight the system; flag system-level tells separately as advice. |
-| `dashboard` | Favor density, legibility, and information hierarchy over decoration. |
+| `dashboard` | Favor density, legibility, and information hierarchy over decoration. Check the product-UI tells (A1-A5): build the first screen around the question the person opens it to answer. |
 
 ## Guardrails
 

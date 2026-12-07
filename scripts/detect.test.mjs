@@ -185,3 +185,54 @@ test("v0.5: stack score marks six or more distinct tells as a template", () => {
   const s = Object.values(out.stacks)[0];
   assert.ok(s.distinct >= 6 && s.template === true);
 });
+
+test("v0.6: product UI (A1-A5)", () => {
+  const dash = `export default function Dashboard() {
+    return (<main>
+      <div className="grid grid-cols-4 gap-4">
+        <div><p>Total Revenue</p><p className="text-2xl">$45,231.89</p><p>+20.1% from last month</p></div>
+        <div><p>Subscriptions</p><p className="text-2xl">+2350</p><p>+180.1% from last month</p></div>
+      </div>
+      <section><h3>AI Insights</h3><p>Your signups rose this week.</p></section>
+      <section><h3>Tip of the day</h3><p>Pin your favorite reports.</p></section>
+      <section><h3>Getting started</h3><ul><li>Invite your team</li></ul></section>
+      <section><p>No reports yet</p><p>Get started by creating your first report.</p></section>
+      <Toast title="Something went wrong" />
+    </main>);
+  }`;
+  const found = ids(put("v6/Dashboard.tsx", dash));
+  for (const id of ["A2", "A3", "A4", "A5"]) assert.ok(found.has(id), `expected ${id}`);
+  const onboarding = `export function Onboarding() {
+    const steps = [{ title: "Welcome" }, { title: "Connect" }, { title: "Invite" }];
+    return (<div>
+      <h1>{steps[i].title}</h1>
+      <div className="flex gap-2">{steps.map((_, n) => <span key={n} className="rounded-full h-2 w-2 bg-gray-300" />)}</div>
+      <button>Skip</button><button>Next</button>
+    </div>);
+  }`;
+  assert.ok(ids(put("v6/Onboarding.tsx", onboarding)).has("A1"));
+});
+
+test("v0.6: tilted mockup (L12), placeholders (IM6), initial-only testimonials (CP9), starter leftovers (F3), mono controls (SD4m)", () => {
+  const html = `<!doctype html><html><head><title>Create Next App</title><style>
+    .shot { transform: perspective(1200px) rotateX(12deg); }
+    button { font-family: "JetBrains Mono", monospace; }
+  </style></head><body>
+    <img class="shot" src="app.png" alt="">
+    <blockquote>Changed how we ship. <cite>Sarah K., Product Manager</cite></blockquote>
+    <blockquote>We cut churn in half. <cite>Mike T., Founder</cite></blockquote>
+    <p>Acme Inc · m@example.com</p>
+    <button>Run</button>
+  </body></html>`;
+  const found = ids(put("v6/page.html", html));
+  for (const id of ["L12", "IM6", "CP9", "F3", "SD4m"]) assert.ok(found.has(id), `expected ${id}`);
+});
+
+test("v0.6: no false positives on a specific error and a real empty state", () => {
+  const ok = `<!doctype html><html><head><style>a:focus-visible{outline:2px solid #333}</style></head><body>
+    <p>Couldn't save the report: the event source "billing" is disconnected. Reconnect it in Sources.</p>
+    <p>This cohort has no users who signed up in week 32.</p>
+  </body></html>`;
+  const found = ids(put("v6/ok.html", ok));
+  for (const id of ["A2", "A3", "CP9"]) assert.ok(!found.has(id), `did not expect ${id}`);
+});
