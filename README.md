@@ -37,9 +37,11 @@ Then the fix converged too. Anthropic's own `frontend-design` skill now lists th
 
 Then the model vendors started naming defaults themselves. OpenAI's frontend guide for GPT-5.5 tells its model to avoid dark blue and slate, brown and espresso with orange, beige and sand, one-note palettes built from a single hue, and decorative orbs. This skill's v0.4 demo, rebuilt to escape the second order, turned out to be navy on blue-grey with a blue ramp: one-note. v0.5 checks for those too, and the demo was repainted again.
 
+The averaging also reaches past the landing page. shadcn/ui ran on 123,921 sites in HTTP Archive's October 2026 crawl, up from 42,449 a year earlier, and its dashboard example now shows up inside products almost word for word. v0.6 adds a product-UI category for onboarding, empty states, errors, and dashboards.
+
 ## What it catches
 
-The full catalog lives in [`references/ai-tells-catalog.md`](references/ai-tells-catalog.md): 81 tells, each with a detection signal, why it reads as AI, a fix for plain HTML/CSS and for React + Tailwind + shadcn, and its sources.
+The full catalog lives in [`references/ai-tells-catalog.md`](references/ai-tells-catalog.md): 90 tells, each with a detection signal, why it reads as AI, a fix for plain HTML/CSS and for React + Tailwind + shadcn, and its sources.
 
 | Category | Example tells |
 |---|---|
@@ -49,7 +51,8 @@ The full catalog lives in [`references/ai-tells-catalog.md`](references/ai-tells
 | **Layout** | the centered hero, three icon cards, the stock section order (hero, logos, features, stats, pricing, CTA), three-tier pricing rings, the four-column footer, a big number as the hero, the faint grid backdrop |
 | **Components** | `rounded-2xl shadow-lg` on everything, reflexive glass, icon-in-a-rounded-square, stock Aceternity / Magic UI effects, pulsing status dots, checks in tinted circles, missing focus states |
 | **Motion** | the same fade-up on every section, bounce easing, count-up stats, typing headlines, every card lifting on hover, auto-scrolling logos, animation that ignores reduced-motion |
-| **Icons, copy, imagery** | the worn Lucide set and the sparkle-for-AI, "Elevate / Seamless / Powerful", arrows welded to CTAs, generic CTA labels, "Not X. Y." slogans, "Trusted by 10,000+ teams", placeholder avatars, five-star rows |
+| **Product UI** | three onboarding slides with progress dots, "No projects yet" empty states, "Something went wrong," the overstuffed dashboard, the "+20.1% from last month" KPI row |
+| **Icons, copy, imagery** | the worn Lucide set and the sparkle-for-AI, "Elevate / Seamless / Powerful", arrows welded to CTAs, generic CTA labels, "Not X. Y." slogans, "Trusted by 10,000+ teams", placeholder avatars, five-star rows, "Sarah K." testimonials, Acme Inc and m@example.com left in |
 | **Consistency** | design-system drift: font, color, radius, nav, or footer that changes from page to page, or ignores the design you chose |
 
 Every tell is ranked by **who notices it**: P0 a layperson, P1 a designer or developer, P2 craft and polish. And the catalog is explicit about what *not* to flag: a tell is evidence of a default nobody chose, never proof that a model made the page.
@@ -133,7 +136,13 @@ Trigger `detect` with phrases like "just audit", "flag only", "don't change the 
 - [`after-wallboard.html`](examples/demo/after-wallboard.html): **Wallboard**, where the product lives: the TV on the team's wall.
 - [`after-funnel.html`](examples/demo/after-funnel.html): **Funnel**, the question every user asks, and a page that narrows like one.
 
-**3. One design system, every page.** [`faq.html`](examples/demo/faq.html) is a second page built on `refined.html`'s exact tokens, header, and footer: the same product. [`faq-drift.html`](examples/demo/faq-drift.html) is the same FAQ regenerated from scratch, drifting back to the median.
+**3. The app behind the page.** Product UI converges too. [`app-slop.html`](examples/demo/app-slop.html) is the Cadence dashboard as an AI tool builds it: a KPI card per metric with "+20.1% from last month," an AI-insights banner, a tip of the day, a getting-started checklist, "No reports yet," and an "Oops! Something went wrong" toast. [`app-refined.html`](examples/demo/app-refined.html) is the same data on the same design system, built around the one question a product lead opens it for on Monday: did last week's signups stick?
+
+<p align="center">
+  <img src="docs/demo-app.png" alt="The same analytics app screen, before and after. Left: a generated dashboard with an Acme Inc sidebar of emoji icons, four KPI cards reading plus 20.1 percent from last month, a purple AI Insights banner, purple bar and donut charts, a getting-started checklist, a tip of the day, an empty state reading No reports yet, and an Oops something went wrong toast. Right: the Cadence screen asks Did last week's signups stick, answers it in one sentence, shows the cohort table with the ochre-to-blue ramp, the team's annotations, three measures against their eight-week context, a specific error about the web source with one action, and a plain saved-reports note." width="100%">
+</p>
+
+**4. One design system, every page.** [`faq.html`](examples/demo/faq.html) is a second page built on `refined.html`'s exact tokens, header, and footer: the same product. [`faq-drift.html`](examples/demo/faq-drift.html) is the same FAQ regenerated from scratch, drifting back to the median.
 
 <p align="center">
   <img src="docs/consistency.png" alt="Home and FAQ pages of one site on the same design system, grouped under 'Same system, built from one DESIGN.md'. Beside them, the same FAQ regenerated from scratch has drifted into an indigo-gradient Inter template, grouped under 'Regenerated from scratch, design-system drift'." width="100%">

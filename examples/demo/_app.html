@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Render scaffold for docs/demo-app.png (1600x1040). Not part of the lesson. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  :root{ --ground:#ebebe8; --ink:#232323; --muted:#5a5a57; }
+  html,body{ width:1600px; height:1040px; overflow:hidden; }
+  body{ background:var(--ground); color:var(--ink); font-family:"Schibsted Grotesk","Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; }
+  .top{ display:flex; justify-content:space-between; align-items:baseline; padding:36px 64px 0; }
+  .wm{ font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .tag{ font-size:17px; color:var(--muted); }
+  .stage{ flex:1; display:flex; justify-content:center; align-items:center; gap:44px; }
+  .label{ font-size:17px; font-weight:700; margin:0 0 12px 2px; }
+  .label span{ font-weight:400; color:var(--muted); }
+  .panel{ width:720px; height:800px; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 1px 0 rgba(35,35,35,.08), 0 30px 60px -34px rgba(35,35,35,.5); }
+  .panel iframe{ width:1280px; height:1423px; border:0; transform:scale(.5625); transform-origin:top left; }
+  .cap{ text-align:center; font-size:17px; color:var(--muted); padding:0 64px 34px; }
+  .cap b{ color:var(--ink); font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="top"><div class="wm">avoid-ai-design</div><div class="tag">One app screen, audited and rewritten by the skill</div></div>
+  <div class="stage">
+    <div><p class="label">Before <span>the dashboard an AI tool ships unprompted</span></p><div class="panel"><iframe src="app-slop.html" scrolling="no"></iframe></div></div>
+    <div><p class="label">After <span>the same data, built around one question</span></p><div class="panel"><iframe src="app-refined.html" scrolling="no"></iframe></div></div>
+  </div>
+  <p class="cap"><b>Same data, one question answered.</b> The scanner finds 21 tells before, six of them added in v0.6, and none after.</p>
+</body>
+</html>

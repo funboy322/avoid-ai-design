@@ -199,3 +199,47 @@ here, not a reflex).
 
 The lesson is the same as section 5, one level up: every escape becomes the next median.
 Check the plan against the newest lists, not only the ones you already know.
+
+---
+
+## 7. The app behind the page (v0.6)
+
+Landing pages are where AI design gets noticed, but a product is mostly the screens behind
+the sign-in. [`app-slop.html`](app-slop.html) is the Cadence dashboard as an AI tool builds
+it unprompted. The scanner reports 21 findings (P0 3, P1 14, P2 4). Six come from tells
+added in v0.6, four of them from the new product-UI category: **A2** ("No reports yet. Get started by creating your first
+report."), **A3** ("Oops! Something went wrong. Please try again later."), **A4** (an AI
+insights banner, a tip of the day, a getting-started checklist, a what's-new box, and recent
+activity on one screen), **A5** (four KPI cards with "+20.1% from last month"), and, from the
+other new tells, **IM6** (Acme Inc, John Doe, m@example.com) and **F3** (the page is still
+titled "Create Next App").
+
+**Grounding.** The person who opens Cadence on a Monday is a product lead with one question:
+did last week's signups stick? The first screen should answer it, in a sentence and in the
+artifact that proves it, which is the cohort table the marketing site already uses.
+
+**What changed in [`app-refined.html`](app-refined.html).**
+
+- **One question, answered (A4, A5).** The headline is the question, and the line under it
+  answers it with the week's real number. The cohort table carries the proof. The four KPI
+  cards became three rows of a small table, each measure next to the context that makes it
+  meaningful (the eight-week median, the team's target, a typical Tuesday) instead of a
+  percentage change against last month.
+- **The team's own changes, not tips (A4).** The tip of the day, what's new, and the
+  getting-started checklist are gone. In their place is the one list that explains the
+  table: what the team shipped and when.
+- **An error that says what failed (A3).** The toast became an inline status beside the
+  number it affects: which source stopped, when, the likely cause, and one action.
+- **An empty state that teaches (A2).** Saved reports says what will appear there and how
+  to put something there, in one line.
+- **One system (X1).** Same tokens, face, header, and ramp as `refined.html` and `faq.html`.
+  One token was added to the contract, `--below-ink`, because the ochre ramp color is too
+  light for text.
+
+Unlike the landing-page demo, this one changes copy and structure as well as styling.
+Product-UI tells live in content choices: which modules exist, what an error says, what an
+empty screen promises. The data is held constant instead.
+
+`node scripts/detect.mjs --include-examples examples/demo/app-refined.html` reports no
+findings, with no ignore comments.
+

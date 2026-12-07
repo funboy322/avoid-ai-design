@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- DEMO / slop-example: the Cadence app dashboard as an AI tool builds it unprompted.
+     The "before" for product UI (catalog section A). Bad on purpose. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Next App</title>
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family: Inter, -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color:#0f172a; background:#f8fafc; -webkit-font-smoothing:antialiased; }
+  .app{ display:grid; grid-template-columns:248px 1fr; min-height:100vh; }
+  aside{ background:#fff; border-right:1px solid #e2e8f0; padding:18px 14px; }
+  .team{ display:flex; align-items:center; gap:10px; padding:8px; border-radius:12px; background:#f1f5f9; margin-bottom:22px; }
+  .team .mk{ width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#6366f1,#a855f7); display:grid; place-items:center; color:#fff; }
+  .team b{ display:block; font-size:14px; } .team span{ font-size:12px; color:#64748b; }
+  .nav a{ display:flex; gap:10px; align-items:center; padding:9px 10px; border-radius:10px; font-size:14px; color:#475569; text-decoration:none; }
+  .nav a.on{ background:#eef2ff; color:#4f46e5; font-weight:600; }
+  .nav h6{ font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#94a3b8; margin:18px 10px 6px; }
+  .user{ position:absolute; bottom:18px; left:14px; width:220px; display:flex; gap:10px; align-items:center; font-size:13px; }
+  .user img{ width:32px; height:32px; border-radius:50%; }
+  main{ padding:28px 32px; }
+  .head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+  .head h1{ font-size:26px; font-weight:700; } .head p{ color:#64748b; font-size:14px; }
+  .gbtn{ background:linear-gradient(135deg,#6366f1,#a855f7); color:#fff; font-weight:600; border:0; border-radius:12px; padding:10px 16px; box-shadow:0 10px 24px -10px rgba(99,102,241,.6); }
+  .card{ background:#fff; border:1px solid #e2e8f0; border-radius:16px; box-shadow:0 4px 14px rgba(15,23,42,.06); padding:18px; }
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:16px; }
+  .kpi .top{ display:flex; justify-content:space-between; font-size:13px; color:#64748b; }
+  .kpi .ic{ width:36px; height:36px; border-radius:10px; background:rgba(99,102,241,.12); display:grid; place-items:center; }
+  .kpi b{ display:block; font-size:28px; margin:6px 0 4px; }
+  .up{ color:#10b981; font-size:12.5px; } .down{ color:#ef4444; font-size:12.5px; }
+  .ai{ display:flex; gap:14px; align-items:center; background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(168,85,247,.12)); border:1px solid #c7d2fe; border-radius:16px; padding:14px 18px; margin-bottom:16px; font-size:14px; }
+  .grid2{ display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:16px; }
+  .bars{ display:flex; align-items:flex-end; gap:12px; height:190px; padding-top:16px; }
+  .bars i{ flex:1; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#a855f7,#6366f1); }
+  .card h3{ font-size:15px; font-weight:600; margin-bottom:4px; } .card .sub{ font-size:13px; color:#64748b; }
+  .donut{ width:150px; height:150px; border-radius:50%; margin:18px auto 10px; background:conic-gradient(#6366f1 0 46%,#a855f7 46% 74%,#ec4899 74% 90%,#e2e8f0 90%); position:relative; }
+  .donut::after{ content:""; position:absolute; inset:28px; background:#fff; border-radius:50%; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .check li{ list-style:none; display:flex; gap:10px; align-items:center; font-size:14px; padding:7px 0; }
+  .check li span{ width:20px; height:20px; border-radius:50%; background:rgba(16,185,129,.12); color:#10b981; display:grid; place-items:center; font-size:12px; }
+  .empty{ text-align:center; padding:26px 10px; }
+  .empty .art{ font-size:40px; margin-bottom:8px; }
+  .toast{ position:fixed; right:24px; bottom:24px; background:#fff; border:1px solid #fecaca; border-left:4px solid #ef4444; border-radius:12px; box-shadow:0 12px 30px rgba(15,23,42,.15); padding:12px 16px; font-size:14px; }
+  .act li{ list-style:none; font-size:13.5px; padding:8px 0; border-bottom:1px solid #f1f5f9; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="team"><div class="mk">✦</div><div><b>Acme Inc</b><span>Enterprise</span></div></div>
+    <nav class="nav">
+      <a class="on" href="#">🏠 Dashboard</a><a href="#">📊 Analytics</a><a href="#">🔁 Funnels</a><a href="#">👥 Cohorts</a><a href="#">📁 Reports</a>
+      <h6>Workspace</h6>
+      <a href="#">⚙️ Settings</a><a href="#">💳 Billing</a><a href="#">❓ Help</a>
+    </nav>
+    <div class="user"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=john" alt=""><div><b>John Doe</b><br>m@example.com</div></div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div><h1>Welcome back, John 👋</h1><p>Here's what's happening with your product today.</p></div>
+      <button class="gbtn">✨ Generate report</button>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="top">Total Users<span class="ic">👥</span></div><b>48,210</b><span class="up">+20.1% from last month</span></div>
+      <div class="card kpi"><div class="top">Active Sessions<span class="ic">⚡</span></div><b>12,394</b><span class="up">+12.5% from last month</span></div>
+      <div class="card kpi"><div class="top">Conversion Rate<span class="ic">🎯</span></div><b>3.4%</b><span class="up">+0.6% from last month</span></div>
+      <div class="card kpi"><div class="top">Events Today<span class="ic">📈</span></div><b>312,408</b><span class="down">-4.2% from last month</span></div>
+    </div>
+
+    <div class="ai"><span>✨</span><div><b>AI Insights</b><br>Your user engagement is trending upward! Consider leveraging this momentum to boost retention.</div></div>
+
+    <div class="grid2">
+      <div class="card"><h3>Overview</h3><p class="sub">Monthly active users</p>
+        <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:84%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
+      </div>
+      <div class="card"><h3>Traffic Sources</h3><p class="sub">Where your users come from</p><div class="donut"></div></div>
+    </div>
+
+    <div class="grid3">
+      <div class="card"><h3>Getting started</h3><p class="sub">Complete your setup</p>
+        <ul class="check"><li><span>✓</span>Install the SDK</li><li><span>✓</span>Track your first event</li><li><span>✓</span>Invite your team</li></ul></div>
+      <div class="card"><h3>💡 Tip of the day</h3><p class="sub">Pin your favorite dashboards to access them faster from the sidebar.</p>
+        <h3 style="margin-top:16px">What's new</h3><p class="sub">Funnels 2.0 is here! Seamlessly analyze conversion like never before.</p></div>
+      <div class="card"><h3>Recent Activity</h3>
+        <ul class="act"><li>Jane Doe created a dashboard</li><li>John Doe invited 3 members</li><li>Funnel "Signup" updated</li></ul>
+        <div class="empty"><div class="art">📭</div><b>No reports yet</b><p class="sub">Get started by creating your first report.</p></div></div>
+    </div>
+  </main>
+</div>
+<div class="toast"><b>Oops! Something went wrong.</b><br>Please try again later.</div>
+</body>
+</html>

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 (2026-12-07)
+
+The skill looked at landing pages. Generated apps converge inside the product too, so this release covers the screens behind the sign-in.
+
+### Added
+
+- **Product UI (A1 to A5), a new catalog category, all checked by the scanner:** the templated three-slide onboarding (A1), the stock empty state, "No projects yet, create your first project" (A2), vague error copy, "Something went wrong" (A3), the overstuffed dashboard with an AI-insights banner, tip of the day, and getting-started checklist (A4), and the stock KPI card row with "+20.1% from last month" (A5).
+- **Four more tells:** the tilted product mockup (L12), template placeholder content such as "Acme Inc" and "m@example.com" (IM6), testimonials signed "Sarah K." (CP9), and framework starters left in, such as "Create Next App" and `vite.svg` (F3). SD4m now also flags monospace on buttons and inputs.
+- 73 scanner rules and 90 catalog tells. 18 regression tests, including false-positive checks for a specific error message and a real empty state.
+- **An app demo.** `examples/demo/app-slop.html` is the Cadence dashboard as an AI tool builds it (21 findings); `app-refined.html` is the same data on the Cohort design system, built around one question (no findings). `docs/demo-app.png` shows both. `AUDIT.md` section 7 has the run.
+- Catalog sources 30 to 33: Built In on stock product UI (Nov 25, 2026), Paralect, Sailop, and DIXI's HTTP Archive counts for shadcn/ui.
+
 ## 0.5.0 (2026-11-15)
 
 Both model vendors now publish lists of the looks their own models fall back on. This release checks for the new names, and admits that this repo's own demo was one of them.

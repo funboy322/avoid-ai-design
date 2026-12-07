@@ -20,7 +20,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const VERSION = "0.5.0";
+const VERSION = "0.6.0";
 const SEV = { P0: 0, P1: 1, P2: 2 };
 const STACK = 6; // distinct tells in one file at which the page reads as a template
 const EXT = new Set([".html", ".htm", ".css", ".scss", ".sass", ".less", ".js", ".jsx", ".ts", ".tsx",
@@ -181,8 +181,11 @@ const RULES = [
         const px = fs[2] === "px" ? +fs[1] : +fs[1] * 16; return px <= 12.5;
       }).map((r) => ({ idx: r.idx }));
       const tw = clsHits(ctx, (c) => /\bfont-mono\b/.test(c) && /\btext-(xs|\[1[0-2]px\]|\[\d\.?\d*rem\])/.test(c));
+      // mono on controls: buttons and inputs set in a code face for "technical" flavor
+      const ctl = ctx.rules.filter((r) => /(^|[\s,>])(button|input|select|textarea|\.btn[\w-]*)\b/i.test(r.sel) && /font-family\s*:\s*([^;]+)/.test(r.body) && MONO.test(ctx.resolve(r.body.match(/font-family\s*:\s*([^;]+)/)[1])))
+        .map((r) => ({ idx: r.idx, note: "mono on controls" }));
       const hits = [...css, ...tw];
-      return hits.length >= 3 ? hits : [];
+      return [...(hits.length >= 3 ? hits : []), ...ctl];
     } },
   { id: "SD4d", sev: "P2", name: "Template chrome: meta strings joined with middle dots",
     why: "'A · B · C' metadata strings are a stock chrome move, not a decision about this content.",
@@ -452,6 +455,11 @@ const RULES = [
     why: "Spotlights, animated beams, shimmer buttons, 3D tilt cards: the same effects across dozens of launches.",
     run: (ctx) => [...matches(ctx.text, new RegExp(`<${EFFECTS.source.replace(/^\\b/, "")}|components\\/(?:magicui|aceternity|ui\\/(?:spotlight|background-beams|animated-beam|shimmer-button|number-ticker|border-beam|meteors|marquee|sparkles|lamp|3d-card|aurora-background))`))]
       .map((m) => ({ idx: m.index, note: (m[1] || m[0]).replace(/^</, "") })) },
+  { id: "L12", sev: "P2", name: "Tilted product mockup",
+    why: "A screenshot leaning back in 3D perspective is the stock hero shot; it makes the product harder to read in order to look dynamic.",
+    run: (ctx) => [...ctx.rules.filter((r) => /perspective\s*\(|perspective\s*:/.test(r.body) && /rotate[XY]?\(\s*-?\d|rotate3d/.test(r.body)).map((r) => ({ idx: r.idx })),
+      ...idxOf(/transform\s*:\s*perspective\([^)]*\)\s*rotate[XY]\(/i)(ctx),
+      ...clsHits(ctx, (c) => /\[transform:perspective\([^\]]*rotate|\brotate-x-\d+|\[transform:rotateX\(/.test(c))].filter((h, i, a) => a.findIndex((x) => x.idx === h.idx) === i) },
   { id: "K13", sev: "P2", name: "Pulsing status dot",
     why: "A pinging green dot beside 'Live' or 'Now in beta' signals activity the page does not have.",
     run: (ctx) => [...clsHits(ctx, (c) => /\banimate-ping\b/.test(c) || (/\banimate-pulse\b/.test(c) && /\brounded-full\b/.test(c) && /\b(h|w|size)-(1\.5|2|2\.5|3)\b/.test(c))),
@@ -545,6 +553,13 @@ const RULES = [
         /\b(?:[Ii]t'?s|[Tt]his is|[Ii]t is) not (?:just )?(?:a |an )?[^.,;\n]{1,30}[,;]\s*(?:it'?s|it is)\b/,
       ].flatMap((re) => [...matches(t, re)].map((m) => ({ idx: m.index + (m[0].length - m[0].trimStart().length), note: m[0].trim().slice(0, 48) })));
     } },
+  { id: "CP9", sev: "P2", name: "Testimonials signed with a first name and an initial",
+    why: "'Sarah K., Product Manager' cannot be checked by anyone; real testimonials carry a full name, a company, or a link.",
+    run(ctx) {
+      const t = ctx.visible.replace(/<[^>]+>/g, (s) => " ".repeat(s.length));
+      const h = [...matches(t, /(?:^|[\s(—–-])[A-Z][a-z]{2,12} [A-Z]\.(?=\s*(?:,|\s{2,}|$|\n|·|\||—|–|-\s))/m)].map((m) => ({ idx: m.index + (m[0].length - m[0].trimStart().length), note: m[0].trim() }));
+      return h.length >= 2 ? h : [];
+    } },
   { id: "CP8", sev: "P2", name: "Unsourced social-proof claim",
     why: "'Trusted by 10,000+ teams' with no names, link, or source is placeholder proof, often for a product with no users yet.",
     run: (ctx) => [...matches(ctx.visible.replace(/<[^>]+>/g, (s) => " ".repeat(s.length)),
@@ -559,14 +574,55 @@ const RULES = [
   { id: "IM5", sev: "P1", name: "A five-star row on every testimonial",
     why: "Five of five stars above each quote is decoration, not a rating anyone gave.",
     run: (ctx) => idxOf(/★{5}|(?:<Star(?:Icon)?\b[^>]*\/>\s*){5}|(?:\[\.\.\.Array\(5\)\]|Array\.from\(\{\s*length\s*:\s*5\s*\}|Array\(5\)\.fill|\[\s*1\s*,\s*2\s*,\s*3\s*,\s*4\s*,\s*5\s*\])[\s\S]{0,200}?(?:<Star|★)/)(ctx) },
+  { id: "IM6", sev: "P1", name: "Template placeholder content left in",
+    why: "'Acme Inc', 'm@example.com', 'John Doe', 'Lorem ipsum': the example data from a starter or a component docs page, shipped as if it were real.",
+    run: (ctx) => [...matches(ctx.visible, /\bAcme(?: Inc\.?| Corp\.?| Co\.?)\b|\b[mj]@example\.com\b|\b(?:john|jane)(?:\.doe)?@(?:example|acme)\.com\b|\b(?:John|Jane) Doe\b|\blorem ipsum\b/i)]
+      .map((m) => ({ idx: m.index, note: m[0] })) },
   { id: "F1", sev: "P1", name: "Generator signature left in",
     why: "lovable-tagger, v0/Bolt meta tags, or builder attribution tell everyone which tool shipped it.",
     run: idxOf(/lovable-tagger|lovable\.dev|gpt-?engineer|v0\.dev|v0\.app|bolt\.new|name=["']generator["'][^>]*content=["'](?:v0|Lovable|Bolt)/i) },
+  { id: "F3", sev: "P1", name: "Framework starter left in",
+    why: "'Create Next App', 'Vite + React', the next.svg / vite.svg logos, 'Get started by editing': the scaffold shipped as the product.",
+    run: idxOf(/Create Next App|Generated by create next app|Vite \+ React(?: \+ TS)?|<title>\s*Vite App\s*<\/title>|Get started by editing|\/(?:next|vercel|vite)\.svg["']|Edit <code>src\/App\.[jt]sx<\/code>|count is \{count\}/) },
   { id: "F2", sev: "P2", name: "Section-label comments",
     why: "'{/* Hero Section */}', '<!-- Features Section -->' on every block: the comment trail generated pages leave behind.",
     run(ctx) {
       const h = [...matches(ctx.text, /(?:\{\s*\/\*|<!--|\/\/)\s*(?:Hero|Features?|Pricing|Testimonials?|CTA|Call to Action|FAQ|Footer|Header|Navigation|Navbar|Stats|Logos?|Logo Cloud|How It Works|Main Content|Social Proof)(?:\s+Section)?\s*(?:\*\/\s*\}|-->|$)/im)].map((m) => ({ idx: m.index }));
       return h.length >= 3 ? h : [];
+    } },
+
+  // ── Product UI (the app behind the landing page) ──
+  { id: "A1", sev: "P2", name: "Templated onboarding",
+    why: "Three slides, a big headline each, one button, progress dots along the bottom: the onboarding every generated app ships, whatever the first task is.",
+    run(ctx) {
+      if (!/onboard|welcome|walkthrough|tour/i.test(ctx.rel + ctx.text.slice(0, 4000))) return [];
+      const dots = /\.map\([^)]*\)\s*=>[\s\S]{0,200}?rounded-full[^"'`]*\b(?:h|w|size)-(?:1\.5|2|2\.5)\b|class(?:Name)?=["'][^"']*\b(?:dots|progress-dots|step-dots|pagination-dots)\b/;
+      const nav = /\b(?:Skip|Next|Continue)\b/;
+      const steps = /step\s*\{?\s*\w*\s*\+?\s*1?\s*\}?\s*of\s*\{?\s*\w*\.?length|Step \d of \d/i;
+      return (dots.test(ctx.text) || steps.test(ctx.text)) && nav.test(ctx.text) ? [{ idx: Math.max(0, ctx.text.search(dots.test(ctx.text) ? dots : steps)) }] : [];
+    } },
+  { id: "A2", sev: "P2", name: "Stock empty state",
+    why: "'No projects yet. Get started by creating your first project.' with a friendly illustration: the empty state that teaches nothing about this product.",
+    run: (ctx) => [...matches(ctx.visible.replace(/<[^>]+>/g, (s) => " ".repeat(s.length)),
+      /\bno [a-z]+(?: [a-z]+)? (?:yet|found)\b|\bnothing (?:here|to show|to see) (?:yet|here)\b|\bget started by (?:creating|adding|connecting)\b|\bcreate your first [a-z]+\b|\byou (?:don'?t|do not) have any [a-z]+ yet\b/i)]
+      .map((m) => ({ idx: m.index, note: m[0] })) },
+  { id: "A3", sev: "P1", name: "Vague error copy",
+    why: "'Something went wrong. Please try again.' tells the person neither what failed nor what to do; Anthropic lists apologetic, vague errors among the defaults.",
+    run: (ctx) => [...matches(ctx.text, /["'`>]\s*(?:Oops[!.,]?\s*)?(?:Something went wrong|An (?:unexpected |unknown )?error (?:has )?occurred|Please try again later|Oops[!.]|Uh oh[!.]|Whoops[!.])/i)]
+      .map((m) => ({ idx: m.index, note: m[0].replace(/^["'`>]\s*/, "") })) },
+  { id: "A4", sev: "P1", name: "Overstuffed dashboard",
+    why: "An AI-insight banner, a tip of the day, a getting-started checklist, and a what's-new box on one screen: every module a dashboard could have, none chosen for this user's job.",
+    run(ctx) {
+      const t = ctx.visible.replace(/<[^>]+>/g, " ");
+      const mods = [/\bAI (?:insights?|summary|suggestions?)\b/i, /\b(?:pro )?tip of the day\b|\bquick tip\b|\bpro tip\b/i, /\bgetting started\b|\bsetup (?:checklist|guide)\b|\bcomplete your (?:setup|profile)\b/i,
+        /\bwhat'?s new\b|\bchangelog\b|\bnew features?\b/i, /\brecent activity\b/i, /\bquick actions\b/i, /\bupgrade to pro\b/i].filter((re) => re.test(t));
+      return mods.length >= 3 ? [{ idx: Math.max(0, ctx.visible.search(/AI (?:insight|summary)|tip of the day|getting started|what'?s new|recent activity|quick actions/i)), note: `${mods.length} stock modules on one screen` }] : [];
+    } },
+  { id: "A5", sev: "P1", name: "The stock KPI card row",
+    why: "Four cards, a big number each, '+20.1% from last month' in green: the shadcn dashboard example, copied down to its sentence.",
+    run(ctx) {
+      const h = [...matches(ctx.visible.replace(/<[^>]+>/g, (s) => " ".repeat(s.length)), /[+\-−]\s?\d+(?:\.\d+)?%\s+(?:from|vs\.?|since|compared to) last (?:month|week|year|period)/i)].map((m) => ({ idx: m.index, note: m[0] }));
+      return h.length >= 2 ? h : [];
     } },
 
   // ── Craft & accessibility (whole-page checks) ──

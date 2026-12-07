@@ -70,7 +70,16 @@ stat numbers, the section order, and two bits of copy, all held identical to `sl
 on purpose so that only the design varies. That is the ignore mechanism doing its job: a
 deliberate choice, written down with its reason.
 
+## Lesson 3: the app behind the page
+
+| File | What it is |
+|---|---|
+| [`app-slop.html`](app-slop.html) | The Cadence dashboard as an AI tool builds it: KPI cards with "+20.1% from last month," an AI-insights banner, a tip of the day, "No reports yet," "Oops! Something went wrong." 21 findings. |
+| [`app-refined.html`](app-refined.html) | The same data on the Cohort design system, built around one question: did last week's signups stick? No findings, no ignore comments. |
+
+Side-by-side still: [`../../docs/demo-app.png`](../../docs/demo-app.png). The run is in [`AUDIT.md`](AUDIT.md), section 7.
+
 ## Files prefixed `_`
 
-`_compare.html`, `_pages.html`, `_variants.html`, `_og.html`, and `_x.html` are layout
+`_compare.html`, `_app.html`, `_pages.html`, `_variants.html`, `_og.html`, and `_x.html` are layout
 scaffolds used only to render the images in `docs/`; they are not part of the lesson.
