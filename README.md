@@ -39,20 +39,24 @@ Then the model vendors started naming defaults themselves. OpenAI's frontend gui
 
 The averaging also reaches past the landing page. shadcn/ui ran on 123,921 sites in HTTP Archive's October 2026 crawl, up from 42,449 a year earlier, and its dashboard example now shows up inside products almost word for word. v0.6 adds a product-UI category for onboarding, empty states, errors, and dashboards.
 
+Then the default moved again. We gave Opus 5.5 and Opus 5.6 the same ten briefs, twice each. Opus 5.5 put all 14 marketing pages on a warm off-white ground; Opus 5.6 put none there and opened all 14 on a colored one instead. v0.7 checks for the new look, and the [method, counts, and limits](docs/model-defaults.md) are in the repo.
+
+![The same seven prompts on two models. Top row, Opus 5.5: seven pages on near-identical cream. Bottom row, Opus 5.6: seven pages opening on flat yellow, pink, blue, or grey.](docs/model-defaults.png)
+
 ## What it catches
 
-The full catalog lives in [`references/ai-tells-catalog.md`](references/ai-tells-catalog.md): 90 tells, each with a detection signal, why it reads as AI, a fix for plain HTML/CSS and for React + Tailwind + shadcn, and its sources.
+The full catalog lives in [`references/ai-tells-catalog.md`](references/ai-tells-catalog.md): 93 tells, each with a detection signal, why it reads as AI, a fix for plain HTML/CSS and for React + Tailwind + shadcn, and its sources.
 
 | Category | Example tells |
 |---|---|
-| **Second-order defaults** | cream + terracotta (the Claude look), near-black + one acid-green accent, broadsheet cosplay, all-caps and mono template chrome, one accented headline word, decorative 01 / 02 / 03, fake window dots, the emerald fallback, the palettes OpenAI now names (slate, espresso, sand) |
+| **Second-order defaults** | cream + terracotta (the Claude look), near-black + one acid-green accent, broadsheet cosplay, all-caps and mono template chrome, one accented headline word, decorative 01 / 02 / 03, fake window dots, the emerald fallback, the palettes OpenAI now names (slate, espresso, sand), the flat yellow or pink hero block |
 | **Typography** | Inter everywhere, the "tasteful free font" set (Space Grotesk, Geist, Instrument Serif, Fraunces), a face declared in CSS but never loaded |
 | **Color** | the purple/indigo gradient, gradient headline text, untouched shadcn palettes, one hue pretending to be two, the one-note palette, orbs and bokeh blobs, muted text below WCAG AA |
 | **Layout** | the centered hero, three icon cards, the stock section order (hero, logos, features, stats, pricing, CTA), three-tier pricing rings, the four-column footer, a big number as the hero, the faint grid backdrop |
 | **Components** | `rounded-2xl shadow-lg` on everything, reflexive glass, icon-in-a-rounded-square, stock Aceternity / Magic UI effects, pulsing status dots, checks in tinted circles, missing focus states |
 | **Motion** | the same fade-up on every section, bounce easing, count-up stats, typing headlines, every card lifting on hover, auto-scrolling logos, animation that ignores reduced-motion |
 | **Product UI** | three onboarding slides with progress dots, "No projects yet" empty states, "Something went wrong," the overstuffed dashboard, the "+20.1% from last month" KPI row |
-| **Icons, copy, imagery** | the worn Lucide set and the sparkle-for-AI, "Elevate / Seamless / Powerful", arrows welded to CTAs, generic CTA labels, "Not X. Y." slogans, "Trusted by 10,000+ teams", placeholder avatars, five-star rows, "Sarah K." testimonials, Acme Inc and m@example.com left in |
+| **Icons, copy, imagery** | the worn Lucide set and the sparkle-for-AI, "Elevate / Seamless / Powerful", arrows welded to CTAs, generic CTA labels, "Not X. Y." slogans, "Trusted by 10,000+ teams", placeholder avatars, five-star rows, "Sarah K." testimonials, the model's stock cast of names, Acme Inc and m@example.com left in |
 | **Consistency** | design-system drift: font, color, radius, nav, or footer that changes from page to page, or ignores the design you chose |
 
 Every tell is ranked by **who notices it**: P0 a layperson, P1 a designer or developer, P2 craft and polish. And the catalog is explicit about what *not* to flag: a tell is evidence of a default nobody chose, never proof that a model made the page.

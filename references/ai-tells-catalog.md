@@ -32,6 +32,8 @@ De-slop passes land here constantly, this skill's own first demo included. Treat
 
 **The vendors now name the defaults too.** OpenAI's frontend guidance for GPT-5.4 and GPT-5.5 ([sources 24-25](#sources)) tells its own model to avoid purple and purple-blue gradients, and also "beige/cream/sand/tan," "dark blue/slate," and "brown/orange/espresso" palettes, one-note palettes built from a single hue, gradient orbs and bokeh blobs, and cards as the default container. Anthropic's revised `frontend-design` adds "a big number with a small label" as the default hero and hover transitions on every card. When both model vendors list a look as what their models fall back on, it is a default by definition: SD9, C10, C11, L11, and M8 track these lists.
 
+**The default moves with the model.** We gave Opus 5.5 and Opus 5.6 the same ten briefs, twice each, with no style direction ([source 36](#sources)). Opus 5.5 put all 14 marketing pages on a warm off-white ground. Opus 5.6 put none there: every one of its 14 opened on a colored ground instead, half of them a flat vivid yellow, pink, or sky blue. The old tells were gone and the pages still resembled each other. SD10 tracks the new look.
+
 **Judge the stack, not the hit.** A 2026 count of 120 AI-built pages ([source 26](#sources)) found 57 with six or more tells and only 20 with two or fewer. The scanner reports this as a per-file **stack**: the number of distinct tells, with six or more marked as a template.
 
 **The app behind the landing page converges too.** Most writing about AI design is about landing pages. Inside the product the same averaging happens, with its own stock parts: three onboarding slides with progress dots, an empty state with a friendly illustration and "Create your first project," an error that says "Something went wrong," a dashboard with a card per metric and every module a dashboard could have ([sources 30-31](#sources)). The **A** category below covers them. Use the `dashboard` and `app-component` profiles in `SKILL.md` when judging them.
@@ -44,15 +46,15 @@ De-slop passes land here constantly, this skill's own first demo included. Treat
 
 | Category | Tells |
 |---|---|
-| Second-order defaults | SD1 P1 ⚙ · SD2 P1 ⚙ · SD3 P2 👁 · SD4 P1 ⚙ · SD5 P1 ⚙ · SD6 P1 ⚙ · SD7 P2 ⚙ · SD8 P2 ⚙ · SD9 P1 ⚙ |
+| Second-order defaults | SD1 P1 ⚙ · SD2 P1 ⚙ · SD3 P2 👁 · SD4 P1 ⚙ · SD5 P1 ⚙ · SD6 P1 ⚙ · SD7 P2 ⚙ · SD8 P2 ⚙ · SD9 P1 ⚙ · SD10 P2 ⚙ |
 | Typography | T1 P0 ⚙ · T2 P1 ⚙ · T3 P1 ⚙ · T4 P1 ⚙ · T5 P1 ⚙ · T6 P2 👁 · T7 P1 ⚙ |
 | Color & gradients | C1 P0 ⚙ · C2 P1 ⚙ · C3 P1 👁 · C4 P0/P1 👁 · C5 P2 ⚙ · C6 P0 ⚙ · C7 P1 🧠 · C8 P2 ⚙ · C9 P1 ⚙👁 · C10 P1 ⚙ · C11 P1 ⚙ |
 | Layout & composition | L1 P0 ⚙ · L2 P0 ⚙ · L3 P1/P2 🧠 · L4 P1 ⚙ · L5 P2 🧠 · L6 P1 ⚙ · L7 P1 ⚙ · L8 P1 ⚙ · L9 P1 ⚙👁 · L10 P2 ⚙ · L11 P1 ⚙ · L12 P2 ⚙ |
-| Components | K1 P0 ⚙ · K2 P1 ⚙ · K3 P1 ⚙ · K4 P1 ⚙ · K5 P2 ⚙ · K6 P1 ⚙ · K7 P1 ⚙ · K8 P1 ⚙ · K9 P1 ⚙ · K10 P1 ⚙ · K11 P2 👁 · K12 P2 👁 · K13 P2 ⚙ · K14 P2 ⚙ |
+| Components | K1 P0 ⚙ · K2 P1 ⚙ · K3 P1 ⚙ · K4 P1 ⚙ · K5 P2 ⚙ · K6 P1 ⚙ · K7 P1 ⚙ · K8 P1 ⚙ · K9 P1 ⚙ · K10 P1 ⚙ · K11 P2 👁 · K12 P2 👁 · K13 P2 ⚙ · K14 P2 ⚙ · K15 P2 👁 |
 | Spacing | S1 P2 👁 |
 | Motion | M1 P2 ⚙ · M2 P2 👁 · M3 P2 👁 · M4 P2 ⚙ · M5 P2 ⚙ · M6 P1 ⚙ · M7 P2 ⚙ · M8 P2 ⚙ · M9 P2 ⚙ |
 | Icons | I1 (see K6) · I2 P1 ⚙ · I3 P1 ⚙ |
-| Copy & microcopy | CP1 P1 ⚙ · CP2 P2 ⚙ · CP3 P1 ⚙ · CP4 P2 ⚙ · CP5 P2 🧠 · CP6 P2 ⚙ · CP7 P2 ⚙ · CP8 P2 ⚙ · CP9 P2 ⚙ |
+| Copy & microcopy | CP1 P1 ⚙ · CP2 P2 ⚙ · CP3 P1 ⚙ · CP4 P2 ⚙ · CP5 P2 🧠 · CP6 P2 ⚙ · CP7 P2 ⚙ · CP8 P2 ⚙ · CP9 P2 ⚙ · CP10 P2 ⚙ |
 | Imagery | IM1 P1 👁 · IM2 P1 👁 · IM3 P2 👁 · IM4 P1 ⚙ · IM5 P1 ⚙ · IM6 P1 ⚙ |
 | Product UI | A1 P2 ⚙ · A2 P2 ⚙ · A3 P1 ⚙ · A4 P1 ⚙ · A5 P1 ⚙ |
 | Fingerprints | F1 P1 ⚙ · F2 P2 ⚙ · F3 P1 ⚙ |
@@ -108,6 +110,11 @@ The "tasteful AI" looks: what models produce when told to avoid the first order.
 **Detection:** The page ground is dark blue or slate (`#0f172a`, `#0f1f33`, Tailwind `slate-900`), a brown or espresso ground with an orange accent, or a beige, sand, tan, or cream ground (the cream-plus-terracotta case stays SD1).
 **Why AI:** OpenAI's GPT-5.5 frontend guide lists these exact palette families, alongside purple, as what its model should avoid by default. They are the escapes models took once purple and the Claude look were named; navy-and-slate in particular reads as "serious" without anyone deciding it should. This skill's own v0.4 demo landed in it twice (a blue-grey page with navy ink, a navy wallboard).
 **Fix:** As SD1: take the ground from the subject (its materials, place, era, signage). If a dark page is earned, choose a dark that is not navy by habit, and test it against the product, not against "looks premium."
+
+### SD10: Flat vivid color block as the hero · P2 · ⚙
+**Detection:** The first screen is flooded with one flat color, most often a warm yellow near `#ffd126`, a candy pink, or a sky blue. On top: a heavy sans headline set left, ink tinted toward the same palette, and a small paragraph with one button. White sections follow, then one dark band. The scanner catches the vivid yellow, pink, and sky grounds; paler tints need a render.
+**Why AI:** In our test all 14 Opus 5.6 marketing pages opened on a colored ground, and four unrelated products (a bakery, a command-line tool, a notes app, a tree nonprofit) got nearly the same yellow. Avenir Next was the body face on 12 of its 20 pages, though the prompt asked for a single self-contained file, which favors system fonts. It is P2 because it is new, bold color is often a real brand decision, and one page alone does not show the pattern.
+**Fix:** Ask whether a competitor in another industry could wear the same color. Take it from something the product owns (packaging, signage, material, an existing logo), and let color carry information further down the page instead of only filling the first screen.
 
 ---
 
@@ -362,6 +369,11 @@ body { font-family: var(--font-body); }
 **Why AI:** It is one of the eight tells a 2026 write-up finds across AI builders, the list-item twin of the icon chip (K6).
 **Fix:** A plain list reads fine. If the list is a comparison, make it a table where a mark means something (included, not included, limited).
 
+### K15: Pill-shaped buttons by reflex · P2 · 👁
+**Detection:** Every button is fully rounded (`rounded-full`, `border-radius: 999px`) while nothing else in the design is round. Not scanned: the shape alone proves nothing.
+**Why AI:** Anthropic's prompting guide for Opus 5.5 names pill-shaped buttons among the patterns to avoid ([source 34](#sources)). The evidence is mixed: a contributor counted them on 10 of 21 Opus 5.5 pages ([source 35](#sources)), while our test found them on 1 of 20 for Opus 5.5 and 1 of 20 for Opus 5.6.
+**Fix:** Take the button radius from the same scale as inputs and panels. Keep pills where the brand is round throughout, or for filters and tags.
+
 ---
 
 ## Spacing
@@ -486,6 +498,11 @@ See **K6**. The default set used as-is, one per feature card.
 **Detection:** Two or more quotes signed "Sarah K., Product Manager" or "Mike T., Founder."
 **Why AI:** Write-ups list first-name-and-initial testimonials with round numbers and generic logos as proof nobody can check. A real customer usually agrees to a full name, a company, or a link.
 **Fix:** Use full names and companies with permission, link the case study, or cut the quote.
+
+### CP10: The model's stock cast of names · P2 · ⚙
+**Detection:** Sample people drawn from the same short list: Priya, Marcus, Maya, Tom, Daniel, Hannah, Ruth, Dana, Owen, Lena, Ines. The scanner reports three or more in one file.
+**Why AI:** A Priya appeared on 12 of our 40 test pages, across two models and unrelated briefs ([source 36](#sources)). Real people have these names too, so check before changing anything.
+**Fix:** Use real customers with permission, or names that fit the product's market and place. In fixtures and tests, leave them alone.
 
 ---
 
@@ -637,5 +654,8 @@ A pattern is a tell when it is a **default reached for without reason**, not whe
 31. Paralect, "Signs of AI slop in design: 21 patterns" (overstuffed dashboards, first-name testimonials, mono controls): https://www.paralect.com/blog/signs-of-ai-slop-in-design
 32. Sailop, "From AI Slop to Signature: 73 Design Patterns" (tilted mockups, starter leftovers, default microcopy): https://sailop.com/blog/from-ai-slop-to-signature-73-patterns-2026
 33. DIXI, "Why AI websites all look the same" (HTTP Archive counts: shadcn/ui on 123,921 sites in October 2026, up from 42,449 a year earlier): https://www.dixi.agency/blog/why-ai-websites-look-the-same
+34. Anthropic, "Prompting Claude Opus 5.5" (frontend design defaults, pill-shaped buttons): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+35. fcsouza, proposed `frontend-design` change with a 42-page evaluation (open, not merged, as of Dec. 22, 2026): https://github.com/anthropics/skills/pull/1806
+36. This project, "What Opus 5.5 and Opus 5.6 default to," 40 pages, Dec. 22, 2026: https://github.com/funboy322/avoid-ai-design/blob/main/docs/model-defaults.md
 
 *The "colored left borders ≈ em-dashes" line is from source 1. Per-pattern percentages are from sources 1-2. The Tailwind `indigo-500` origin and Adam Wathan's 2025 acknowledgment are from sources 4-5. The drift definition is from sources 11-12. The tell-ranking data is from source 13. The five clusters, the typographic treatments to avoid, and the CTA and reduced-motion guidance are from source 14. The vendor-named palettes and the one-note rule are from sources 24-25; the stack figures (57 of 120 pages with six or more tells) are from source 26, which counted some habits from screenshots rather than by script.*
