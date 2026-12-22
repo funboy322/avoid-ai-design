@@ -236,3 +236,25 @@ test("v0.6: no false positives on a specific error and a real empty state", () =
   const found = ids(put("v6/ok.html", ok));
   for (const id of ["A2", "A3", "CP9"]) assert.ok(!found.has(id), `did not expect ${id}`);
 });
+
+test("v0.7: a red status color on cream is not the Claude look (SD1), a clay accent still is", () => {
+  const status = "<style>:root{--ground:#f5f4ef;--accent:#1e6b58;--neg:#b3452c}body{background:var(--ground)}.cta{background:var(--accent)}.delta{color:var(--neg)}.st-Lost{color:#9a3a2d}input:invalid{border-color:#c2412d}</style><h1>Orders</h1>";
+  const found = ids(put("v7/status.html", status));
+  assert.ok(!found.has("SD1"), "status red is not an accent");
+  assert.ok(found.has("SD9"), "the cream ground is still reported");
+  const clay = "<style>:root{--ground:#f5f4ef;--accent:#b8432a}body{background:var(--ground)}.cta{background:var(--accent)}</style><h1>Bread</h1>";
+  assert.ok(ids(put("v7/clay.html", clay)).has("SD1"));
+});
+
+test("v0.7: flat vivid hero (SD10), CSS and Tailwind, and no hit on a small accent or a pale ground", () => {
+  assert.ok(ids(put("v7/yellow.html", "<style>.hero{background:#ffd126}</style><header class='hero'><h1>Ship it</h1></header>")).has("SD10"));
+  assert.ok(ids(put("v7/pink.html", "<style>:root{--bg:#f3bcc6}body{background:var(--bg)}</style><h1>Bread</h1>")).has("SD10"));
+  assert.ok(ids(put("v7/tw.html", "<body><header class=\"bg-yellow-300 p-8\"><h1>Notes</h1></header></body>")).has("SD10"));
+  assert.ok(!ids(put("v7/btn.html", "<style>body{background:#fff}.hero .btn{background:#ffd126}</style><h1>Notes</h1>")).has("SD10"));
+  assert.ok(!ids(put("v7/pale.html", "<style>body{background:#eef1ef}</style><h1>Trees</h1>")).has("SD10"));
+});
+
+test("v0.7: stock cast of names (CP10) needs three of them", () => {
+  assert.ok(ids(put("v7/cast.html", "<td>Priya Raman</td><td>Marcus Webb</td><td>Maya Chen</td>")).has("CP10"));
+  assert.ok(!ids(put("v7/team.html", "<td>Priya Raman</td><td>Olga Sidorova</td><td>Kenji Mori</td>")).has("CP10"));
+});
